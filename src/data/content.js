@@ -31,7 +31,7 @@ export const nav = {
 }
 
 export const socials = {
-  github: 'https://github.com/your-username', // TODO
+  github: 'https://github.com/joel-cherry',
   linkedin: 'https://www.linkedin.com/in/your-handle', // TODO
   email: 'hello@example.com', // TODO
   phone: '+91 00000 00000', // TODO (shown in Contact). Empty hides it.
@@ -54,7 +54,7 @@ export const hero = {
 }
 
 export const polaroid = {
-  image: '/me.jpg', // drop your photo at /public/me.jpg
+  image: '/me.jpeg', // photo at /public/me.jpeg
   alt: 'Portrait of Joel Cherian Santosh',
   caption: 'that’s me, probably debugging ✌',
 }

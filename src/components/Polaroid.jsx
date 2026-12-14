@@ -20,7 +20,7 @@ export default function Polaroid({ className = '' }) {
           placeholder={
             <div className="px-3">
               <span className="h-3d block text-5xl text-retro-salmon">{site.initials}</span>
-              <span className="mt-2 block text-xs font-semibold">add /public/me.jpg</span>
+              <span className="mt-2 block text-xs font-semibold">add /public/me.jpeg</span>
             </div>
           }
         />

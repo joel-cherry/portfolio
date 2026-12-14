@@ -10,7 +10,7 @@ industry project cards with no links show the 🔒 confidential stamp instead.
 ## Add your media (in `/public`)
 | File | Used for |
 |---|---|
-| `me.jpg` | Polaroid photo (portrait ~4:5) |
+| `me.jpeg` | Polaroid photo (portrait ~4:5) |
 | `insubroker-1.png`, `insubroker-2.png` | InsuBroker phone mockups (portrait phone screenshots) |
 | `handmusic.mp4` | Hand Music demo video (muted, loops) |
 | `resume.pdf` *(optional)* | then set `site.resumeUrl = '/resume.pdf'` |
