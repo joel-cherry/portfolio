@@ -27,7 +27,7 @@ function ResearchCard({ className = '' }) {
       <p className="leading-relaxed">{r.abstract}</p>
 
       <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-2">
-        <LinkButtons links={[r.link]} color="mustard" />
+        <LinkButtons links={r.links} color="mustard" />
         <span className="stamp rotate-[-10deg] text-sm">{r.stamp}</span>
       </div>
     </article>

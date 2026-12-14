@@ -225,13 +225,18 @@ export const projects = {
   heading: 'PROJECTS',
   research: {
     kicker: 'RESEARCH PAPER',
-    title: '[Paper title]', // TODO
-    venue: '[Journal / Conference]', // TODO
-    year: '[Year]', // TODO
-    authors: 'Joel Cherian Santosh, et al.', // TODO
-    abstract: '[One or two lines about what the paper found.]', // TODO
+    title:
+      'A Multimodal Indian Sign Language Dataset for English and Marathi Alphabet Signs and Numerical Digits with Pose and Skin Segmentation Representations',
+    venue: 'Data in Brief (Elsevier)',
+    year: '2026',
+    authors: 'S. Hambir, A. Khandagale, Joel Cherian Santosh, V. Gaikwad, et al.',
+    abstract:
+      'An open dataset of static Indian Sign Language hand signs for 26 English letters, 43 Marathi (Devanagari) characters and 10 digits (79 classes). Most ISL datasets cover English only. Each sample comes in three aligned forms: the RGB photo, a MediaPipe hand-landmark overlay and an OpenCV skin-segmentation mask. This lets researchers compare models that learn from raw appearance, hand geometry or hand shape. I worked on data collection and curation.',
     stamp: 'PUBLISHED ✱',
-    link: { label: 'READ PAPER →', url: '' }, // TODO: paper URL or DOI
+    links: [
+      { label: 'READ PAPER →', url: 'https://doi.org/10.1016/j.dib.2026.113463' },
+      { label: 'DATASET →', url: 'https://data.mendeley.com/datasets/2tj6c7pzfk/2' },
+    ],
   },
   items: [
     {
