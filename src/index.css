@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-cream text-ink font-body antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: #f2d77e; color: #111; }
+  :focus-visible { outline: 3px dashed #d94f45; outline-offset: 3px; }
+}
+
+@layer components {
+  /* Hard-shadow box: every card. */
+  .brutal {
+    @apply border-3 border-ink shadow-brutal;
+  }
+
+  /* Interactive hard-shadow element: moves toward its shadow on hover, presses on click. */
+  .brutal-press {
+    @apply border-3 border-ink shadow-brutal transition-[transform,box-shadow] duration-150 ease-out;
+  }
+  .brutal-press:hover { transform: translate(3px, 3px); box-shadow: 2px 2px 0 #111; }
+  .brutal-press:active { transform: translate(5px, 5px); box-shadow: 0 0 0 #111; }
+
+  .btn {
+    @apply brutal-press inline-flex items-center justify-center gap-2 px-4 py-2.5
+      font-display text-sm uppercase tracking-wide select-none;
+  }
+
+  .tile {
+    @apply brutal relative p-5 sm:p-7;
+  }
+
+  /* Chunky display heading with a 3D offset shadow. */
+  .h-3d {
+    @apply font-display uppercase leading-[0.95];
+    -webkit-text-stroke: 2px #111;
+    paint-order: stroke fill;
+    text-shadow: 4px 4px 0 #111;
+  }
+  .h-3d-sm {
+    @apply font-display uppercase leading-none;
+    text-shadow: 2px 2px 0 rgba(17, 17, 17, 0.9);
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 border-2 border-ink bg-paper px-2.5 py-1 text-xs font-semibold;
+  }
+
+  .label-pill {
+    @apply inline-flex items-center gap-2 border-3 border-ink bg-ink px-3 py-1 font-display text-xs tracking-wider text-cream;
+  }
+
+  .stamp {
+    @apply inline-block border-[3px] border-double border-retro-red px-3 py-1.5 font-display text-xs uppercase
+      tracking-wider text-retro-red;
+    transform: rotate(-6deg);
+    mix-blend-mode: multiply;
+  }
+
+  .dots-bg {
+    background-image: radial-gradient(rgba(17,17,17,0.22) 1.4px, transparent 1.5px);
+    background-size: 14px 14px;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(17,17,17,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(17,17,17,0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .lined-paper {
+    background-color: #fbf8f1;
+    background-image:
+      linear-gradient(90deg, transparent 38px, rgba(217,79,69,0.55) 38px, rgba(217,79,69,0.55) 40px, transparent 40px),
+      repeating-linear-gradient(to bottom, transparent 0 27px, rgba(143,211,232,0.7) 27px 28px);
+  }
+  .barcode {
+    background: repeating-linear-gradient(90deg,
+      #111 0 2px, transparent 2px 4px, #111 4px 5px, transparent 5px 8px,
+      #111 8px 11px, transparent 11px 12px, #111 12px 13px, transparent 13px 16px);
+  }
+}
+
+/* Paper grain overlay over the whole page. */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.28;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.07  0 0 0 0 0.06  0 0 0 0 0.04  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

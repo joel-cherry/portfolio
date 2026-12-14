@@ -1,0 +1,293 @@
+/* ============================================================================
+ *  ✱ ALL SITE CONTENT LIVES HERE ✱
+ *  Edit this file to change any text, link, skill or project on the site.
+ *
+ *  Notes
+ *  - Any link left as an empty string ('') hides its button automatically.
+ *  - Colors: use one of 'red' | 'sky' | 'mustard' | 'salmon' | 'cream' | 'white' | 'ink'
+ *  - Icons: see src/lib/icons.js for the available icon keys (unknown keys fall
+ *    back to a ✱ asterisk, so nothing breaks).
+ *  - Lines marked TODO still hold placeholder info — replace them before deploying.
+ * ==========================================================================*/
+
+export const site = {
+  name: 'Joel Cherian Santosh',
+  firstName: 'Joel',
+  initials: 'JCS',
+  tagline: 'AI/ML Engineer with industry experience',
+  resumeUrl: '', // TODO: e.g. '/resume.pdf' (put the file in /public). Empty hides the button.
+}
+
+export const nav = {
+  links: [
+    { label: 'Home', href: '#home' },
+    { label: 'About', href: '#about' },
+    { label: 'Experience', href: '#experience' },
+    { label: 'Skills', href: '#skills' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'Contact', href: '#contact' },
+  ],
+  cta: { label: "✱ LET'S TALK ✱", href: '#contact' },
+}
+
+export const socials = {
+  github: 'https://github.com/your-username', // TODO
+  linkedin: 'https://www.linkedin.com/in/your-handle', // TODO
+  email: 'hello@example.com', // TODO
+  phone: '+91 00000 00000', // TODO (shown in Contact). Empty hides it.
+  location: 'Pune, India',
+}
+
+export const hero = {
+  hello: "HELLO, I'M JOEL",
+  // Each word gets its own palette color in the big title.
+  titleWords: [
+    { text: 'AI/ML', color: 'red' },
+    { text: 'ENGINEER', color: 'sky' },
+    { text: '&', color: 'ink' },
+    { text: 'BUILDER', color: 'mustard' },
+  ],
+  intro:
+    'I build voice agents, RAG systems and computer-vision toys, and I have shipped ML on real fintech data at Bajaj Finserv.',
+  badge: '✱ OPEN TO WORK ✱',
+  burst: 'HIRE ME!', // text inside the spinning scalloped badge
+}
+
+export const polaroid = {
+  image: '/me.jpg', // drop your photo at /public/me.jpg
+  alt: 'Portrait of Joel Cherian Santosh',
+  caption: 'that’s me, probably debugging ✌',
+}
+
+export const about = {
+  heading: 'ABOUT',
+  blurb:
+    'CSE (AI/ML) student who likes shipping things people can actually talk to, point at, or click.',
+  facts: [
+    { label: 'Studying', value: 'B.Tech CSE (AI/ML)' },
+    { label: 'College', value: 'Vishwakarma Institute of Information Technology (VIIT), Pune' },
+    { label: 'Ex', value: 'Fintech AI Intern @ Bajaj Finserv' },
+    { label: 'Based in', value: 'Pune, India' },
+  ],
+}
+
+export const marquee = ['AI/ML', 'AGENTIC AI', 'RAG', 'VOICE AI', 'COMPUTER VISION']
+
+export const experience = {
+  label: 'EXPERIENCE',
+  role: 'Fintech AI Intern',
+  company: 'Bajaj Finserv',
+  duration: '05/2026 – 11/2026',
+  location: 'Pune, India',
+  highlights: [
+    {
+      title: 'Clickstream Behavioral Analytics',
+      text: 'Built behavioral analytics on user clickstream data from the Bajaj Finserv super-app, mapping in-app journeys to surface behavior patterns and drop-off points.',
+    },
+    {
+      title: 'Call Propensity Scoring',
+      text: 'Built a propensity model on call-center audio (~700k calls/day) to find calls that didn’t convert at first but converted later, working with data that had no caller/receiver labels.',
+    },
+  ],
+  // Big result callout on the ticket.
+  stat: {
+    value: '5×',
+    label: 'conversion lift',
+    detail: '5% conversion in the top 20% of scored calls vs. a 1% baseline across all calls.',
+  },
+  tags: ['Python', 'SQL', 'Pandas', 'ML', 'Speech-to-text', 'Propensity Modeling'],
+  confidential: '🔒 Confidential — happy to discuss',
+}
+
+export const industryProjects = {
+  heading: 'INDUSTRY PROJECTS',
+  items: [
+    {
+      featured: true, // big tile with phone mockups
+      title: 'InsuBroker',
+      label: 'INDUSTRY PROJECT ✱ SIMPLESIGHTSOLUTIONS',
+      description:
+        'Insurance broking app for managing clients, policies and claims. FlutterFlow frontend with Supabase for auth and database.',
+      tags: ['FlutterFlow', 'Supabase', 'PostgreSQL', 'Dart'],
+      screenshots: ['/insubroker-1.png', '/insubroker-2.png'],
+      color: 'salmon',
+      links: [
+        { label: 'VIEW APP', url: '' }, // TODO: add URL, or leave empty
+        { label: 'CASE STUDY', url: '' }, // TODO: add URL, or leave empty
+      ],
+      confidential: '🔒 Confidential — happy to discuss', // shown only if no links above
+    },
+    {
+      title: 'Clickstream Behavioral Analytics',
+      label: 'INDUSTRY PROJECT ✱ BAJAJ FINSERV',
+      description:
+        'Analyzed in-app user journeys from the super-app clickstream to find behavior patterns and drop-off points.',
+      tags: ['Python', 'SQL', 'Pandas', 'Analytics'],
+      color: 'sky',
+      links: [],
+      confidential: '🔒 Confidential — happy to discuss',
+    },
+    {
+      title: 'Call Propensity Scoring',
+      label: 'INDUSTRY PROJECT ✱ BAJAJ FINSERV',
+      description:
+        'Propensity model on ~700k call-center calls/day with no caller/receiver labels. Top 20% of scores converted at 5× the baseline.',
+      tags: ['Speech-to-text', 'ML', 'Python', 'scikit-learn'],
+      color: 'mustard',
+      links: [],
+      confidential: '🔒 Confidential — happy to discuss',
+    },
+  ],
+}
+
+export const skills = {
+  heading: 'SKILLS',
+  tabs: [
+    {
+      id: 'aiml',
+      label: 'AI/ML',
+      color: 'red',
+      items: [
+        { name: 'Python', icon: 'python' },
+        { name: 'PyTorch', icon: 'pytorch' },
+        { name: 'scikit-learn', icon: 'sklearn' },
+        { name: 'NLP', icon: 'nlp' },
+        { name: 'Computer Vision', icon: 'eye' },
+        { name: 'MediaPipe', icon: 'hand' },
+        { name: 'OpenCV', icon: 'opencv' },
+      ],
+    },
+    {
+      id: 'genai',
+      label: 'GenAI & Agents',
+      color: 'sky',
+      items: [
+        { name: 'LLMs', icon: 'brain' },
+        { name: 'RAG', icon: 'search' },
+        { name: 'LangChain', icon: 'langchain' },
+        { name: 'Vector DBs', icon: 'vector' },
+        { name: 'Voice AI (STT/TTS)', icon: 'mic' },
+        { name: 'Agentic workflows', icon: 'robot' },
+      ],
+    },
+    {
+      id: 'web',
+      label: 'Web Dev',
+      color: 'mustard',
+      items: [
+        { name: 'Next.js', icon: 'nextjs' },
+        { name: 'React', icon: 'react' },
+        { name: 'FastAPI', icon: 'fastapi' },
+        { name: 'Tailwind', icon: 'tailwind' },
+        { name: 'Supabase', icon: 'supabase' },
+        { name: 'PostgreSQL', icon: 'postgres' },
+      ],
+    },
+    {
+      id: 'data',
+      label: 'Data',
+      color: 'salmon',
+      items: [
+        { name: 'SQL', icon: 'sql' },
+        { name: 'Pandas', icon: 'pandas' },
+        { name: 'NumPy', icon: 'numpy' },
+        { name: 'Data Analysis', icon: 'chart' },
+        { name: 'Clickstream Analytics', icon: 'route' },
+      ],
+    },
+    {
+      id: 'tools',
+      label: 'Tools',
+      color: 'red',
+      items: [
+        { name: 'Git', icon: 'git' },
+        { name: 'GitHub', icon: 'github' },
+        { name: 'Docker', icon: 'docker' },
+        { name: 'Jupyter', icon: 'jupyter' },
+        { name: 'VS Code', icon: 'vscode' },
+        { name: 'Figma', icon: 'figma' },
+      ],
+    },
+  ],
+}
+
+// Small bento tile that sits next to Skills.
+export const status = {
+  heading: 'RIGHT NOW',
+  items: [
+    { label: 'Building', value: 'Voice agents that take real phone calls' },
+    { label: 'Learning', value: 'Evals for agentic systems' },
+    { label: 'Looking for', value: 'AI/ML engineering roles & internships' },
+  ],
+}
+
+export const projects = {
+  heading: 'PROJECTS',
+  research: {
+    kicker: 'RESEARCH PAPER',
+    title: '[Paper title]', // TODO
+    venue: '[Journal / Conference]', // TODO
+    year: '[Year]', // TODO
+    authors: 'Joel Cherian Santosh, et al.', // TODO
+    abstract: '[One or two lines about what the paper found.]', // TODO
+    stamp: 'PUBLISHED ✱',
+    link: { label: 'READ PAPER →', url: '' }, // TODO: paper URL or DOI
+  },
+  items: [
+    {
+      id: 'restaurant',
+      title: 'Agentic AI Restaurant Ordering',
+      kicker: 'VOICE AGENT',
+      description:
+        'Voice AI agent that answers phone calls for table bookings, food orders and refunds. It texts a WhatsApp link to a live web cart that updates as the customer orders by voice, with smart upselling.',
+      flow: ['📞 Call', '🤖 Agent', '💬 WhatsApp', '🛒 Live cart'],
+      languages: ['English', 'हिंदी', 'Hinglish'],
+      tags: ['Voice AI', 'STT/TTS', 'LLM Agents', 'WhatsApp API', 'Next.js'],
+      color: 'mustard',
+      links: [
+        { label: 'LIVE DEMO', url: '' }, // TODO
+        { label: 'GITHUB', url: '' }, // TODO
+      ],
+    },
+    {
+      id: 'casecounsel',
+      title: 'CaseCounsel',
+      kicker: 'LEGAL RAG',
+      description:
+        'RAG system that gives legal guidance grounded in past court case documents, citing its sources.',
+      // Mock chat shown on the card (illustrative). Remove `sample` to hide it.
+      sample: {
+        q: 'My landlord kept my deposit without a reason. What can I do?',
+        a: 'Courts have generally ordered refunds where no damage was shown…',
+        cites: ['Case #1', 'Case #2'],
+      },
+      tags: ['RAG', 'LangChain', 'Vector DB', 'LLMs', 'FastAPI'],
+      color: 'sky',
+      links: [
+        { label: 'LIVE DEMO', url: '' }, // TODO
+        { label: 'GITHUB', url: '' }, // TODO
+      ],
+    },
+  ],
+  handMusic: {
+    kicker: 'PLAYGROUND',
+    title: 'Hand Music',
+    subtitle: 'a theremin for chords',
+    description:
+      'Gestural instrument: hand tracking picks chords off a pie-chart chord wheel. Built in Python with MediaPipe and OpenCV.',
+    video: '/handmusic.mp4', // drop your demo video at /public/handmusic.mp4
+    tags: ['Python', 'MediaPipe', 'OpenCV', 'Web Audio'],
+    links: [{ label: 'TRY IT ON GITHUB', url: '' }], // TODO
+  },
+}
+
+export const contact = {
+  heading: "LET'S TALK",
+  blurb:
+    'Hiring for AI/ML, building something with voice or agents, or just want to swap notes? My inbox is open.',
+  emailCta: 'COPY EMAIL',
+}
+
+export const footer = {
+  text: '© 2026 Joel Cherian Santosh ✱ Built with React + Tailwind ✱ No templates were harmed',
+}
