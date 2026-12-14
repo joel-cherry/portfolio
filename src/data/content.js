@@ -296,7 +296,7 @@ export const projects = {
       'Gestural instrument: hand tracking picks chords off a pie-chart chord wheel. Built in Python with MediaPipe and OpenCV.',
     video: '/handmusic.mp4', // drop your demo video at /public/handmusic.mp4
     tags: ['Python', 'MediaPipe', 'OpenCV', 'Web Audio'],
-    links: [{ label: 'TRY IT ON GITHUB', url: '' }], // TODO
+    links: [{ label: 'TRY IT ON GITHUB', url: 'https://github.com/joel-cherry/hand-music-v2' }],
   },
 }
 
