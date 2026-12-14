@@ -34,7 +34,7 @@ export const socials = {
   github: 'https://github.com/joel-cherry',
   linkedin: 'https://www.linkedin.com/in/joel-cherian-san2',
   email: 'joelpopsde@gmail.com',
-  phone: '+91 00000 00000', // TODO (shown in Contact). Empty hides it.
+  phone: '+91 95617 20719', // shown in Contact. Empty hides it.
   location: 'Pune, India',
 }
 
