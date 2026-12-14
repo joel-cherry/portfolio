@@ -32,8 +32,8 @@ export const nav = {
 
 export const socials = {
   github: 'https://github.com/joel-cherry',
-  linkedin: 'https://www.linkedin.com/in/your-handle', // TODO
-  email: 'hello@example.com', // TODO
+  linkedin: 'https://www.linkedin.com/in/joel-cherian-san2',
+  email: 'joelpopsde@gmail.com',
   phone: '+91 00000 00000', // TODO (shown in Contact). Empty hides it.
   location: 'Pune, India',
 }
