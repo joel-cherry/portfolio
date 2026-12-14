@@ -160,9 +160,9 @@ export default function Projects({ className = '' }) {
         <ResearchCard className="md:col-span-5" />
         <ProjectCard p={projects.items[0]} className="md:col-span-7" />
         {projects.items.slice(1).map((p) => (
-          <ProjectCard key={p.id} p={p} className="md:col-span-12 lg:col-span-4" />
+          <ProjectCard key={p.id} p={p} className="md:col-span-6" />
         ))}
-        <HandMusicCard className="md:col-span-12 lg:col-span-8" />
+        <HandMusicCard className="md:col-span-12" />
       </div>
     </section>
   )

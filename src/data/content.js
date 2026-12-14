@@ -273,6 +273,20 @@ export const projects = {
         { label: 'GITHUB', url: '' }, // TODO
       ],
     },
+    {
+      id: 'ai-interviewer',
+      title: 'AI Mock Interviewer',
+      kicker: 'VOICE INTERVIEW',
+      description:
+        'Voice-based mock interviewer that reads your CV and the job description, then asks questions in your field one at a time, with follow-ups based on your answers. It scores each answer against a rubric and gives you a report on what to improve.',
+      flow: ['📄 CV + JD', '🎙️ Interview', '📊 Score', '💡 Feedback'],
+      tags: ['FastAPI', 'OpenAI', 'React + TS', 'PostgreSQL', 'Web Speech API'],
+      color: 'red',
+      links: [
+        { label: 'LIVE DEMO', url: '' }, // TODO
+        { label: 'GITHUB', url: 'https://github.com/joel-cherry/ai-interviewer' },
+      ],
+    },
   ],
   handMusic: {
     kicker: 'PLAYGROUND',
