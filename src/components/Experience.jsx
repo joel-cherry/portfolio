@@ -23,7 +23,7 @@ export default function Experience({ className = '' }) {
             <span className="text-sm font-semibold">{x.location}</span>
           </div>
 
-          <ul className="mt-6 grid gap-4 lg:grid-cols-2">
+          <ul className="mt-6 grid gap-4 lg:mt-5 lg:grid-cols-2">
             {x.highlights.map((h, i) => (
               <li key={h.title} className="border-3 border-ink bg-cream p-4">
                 <p className="flex items-center gap-2 font-display text-sm">
@@ -41,7 +41,7 @@ export default function Experience({ className = '' }) {
         </div>
 
         {/* Perforation + stub */}
-        <div className="relative border-t-3 border-dashed border-ink bg-retro-salmon md:w-72 md:border-l-3 md:border-t-0">
+        <div className="relative border-t-3 border-dashed border-ink bg-retro-salmon md:w-72 md:border-l-3 md:border-t-0 lg:w-64">
           {/* punched notches (desktop) */}
           <span aria-hidden="true" className="absolute -left-[17px] -top-[17px] hidden h-8 w-8 rounded-full border-3 border-ink bg-cream md:block" style={{ clipPath: 'inset(50% 0 0 0)' }} />
           <span aria-hidden="true" className="absolute -bottom-[17px] -left-[17px] hidden h-8 w-8 rounded-full border-3 border-ink bg-cream md:block" style={{ clipPath: 'inset(0 0 50% 0)' }} />

@@ -88,7 +88,7 @@ export const experience = {
     },
     {
       title: 'Call Propensity Scoring',
-      text: 'Built a propensity model on call-center audio (~700k calls/day) to find calls that didn’t convert at first but converted later, working with data that had no caller/receiver labels.',
+      text: 'Built a multimodal propensity model on call-center audio (~700k calls/day) to find calls that converted later. It paired speech-to-text with prosodic features (pitch, jitter, shimmer) to gauge customer engagement, with no caller/receiver labels.',
     },
   ],
   // Big result callout on the ticket.
@@ -97,7 +97,7 @@ export const experience = {
     label: 'conversion lift',
     detail: '5% conversion in the top 20% of scored calls vs. a 1% baseline across all calls.',
   },
-  tags: ['Python', 'SQL', 'Pandas', 'ML', 'Speech-to-text', 'Propensity Modeling'],
+  tags: ['Python', 'SQL', 'Pandas', 'Multimodal ML', 'Speech-to-text', 'Prosodic features', 'Propensity Modeling'],
   confidential: '🔒 Confidential — happy to discuss',
 }
 
@@ -133,8 +133,8 @@ export const industryProjects = {
       title: 'Call Propensity Scoring',
       label: 'INDUSTRY PROJECT ✱ BAJAJ FINSERV',
       description:
-        'Propensity model on ~700k call-center calls/day with no caller/receiver labels. Top 20% of scores converted at 5× the baseline.',
-      tags: ['Speech-to-text', 'ML', 'Python', 'scikit-learn'],
+        'Multimodal propensity model on ~700k call-center calls/day. It combined speech-to-text with prosodic features (pitch, jitter, shimmer) to gauge how engaged the customer was, with no caller/receiver labels. Top 20% of scores converted at 5× the baseline.',
+      tags: ['Multimodal', 'Speech-to-text', 'Prosody', 'ML', 'Python', 'scikit-learn'],
       color: 'mustard',
       links: [],
       confidential: '🔒 Confidential — happy to discuss',
