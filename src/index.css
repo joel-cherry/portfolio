@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; color-scheme: only light; }
   body {
     @apply bg-cream text-ink font-body antialiased;
     overflow-x: hidden;
