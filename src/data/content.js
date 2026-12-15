@@ -293,8 +293,10 @@ export const projects = {
     title: 'Hand Music',
     subtitle: 'a theremin for chords',
     description:
-      'Gestural instrument: hand tracking picks chords off a pie-chart chord wheel. Built in Python with MediaPipe and OpenCV.',
-    video: '/handmusic.mp4', // drop your demo video at /public/handmusic.mp4
+      'Gestural instrument played with one hand: the number of raised fingers picks the chord in your key, and tilting your hand switches between major and minor. It has customizable chord sets and several synth voices. Built with MediaPipe hand tracking, OpenCV and Python.',
+    demoLabel: 'QUICK DEMO (SIMPLIFIED)',
+    demoNote:
+      'Not the real app. This chord wheel is a simplified version built for this page: point at a slice to play it. The original on GitHub uses finger counts and hand tilt instead.',
     tags: ['Python', 'MediaPipe', 'OpenCV', 'Web Audio'],
     links: [{ label: 'TRY IT ON GITHUB', url: 'https://github.com/joel-cherry/hand-music-v2' }],
   },

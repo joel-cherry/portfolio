@@ -6,7 +6,8 @@
   html { scroll-behavior: smooth; color-scheme: only light; }
   body {
     @apply bg-cream text-ink font-body antialiased;
-    overflow-x: hidden;
+    overflow-x: hidden; /* fallback for browsers without `clip` */
+    overflow-x: clip;
   }
   ::selection { background: #f2d77e; color: #111; }
   :focus-visible { outline: 3px dashed #d94f45; outline-offset: 3px; }

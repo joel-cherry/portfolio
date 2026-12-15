@@ -26,7 +26,7 @@ export default function Hero({ className = '' }) {
         <p className="h-3d-sm mb-4 inline-block -rotate-1 border-3 border-ink bg-retro-mustard px-3 py-1.5 text-base sm:text-lg">
           {hero.hello} <span aria-hidden="true">👋</span>
         </p>
-        <h1 className="h-3d flex flex-wrap gap-x-4 gap-y-1 text-[clamp(2.2rem,6.4vw,5.4rem)]">
+        <h1 className="h-3d flex flex-wrap gap-x-4 gap-y-1 text-[clamp(2.2rem,10vw,2.9rem)] sm:text-[clamp(2.2rem,6.4vw,5.4rem)]">
           {hero.titleWords.map((w, i) => (
             <span key={i} className={text[w.color] || text.ink}>
               {w.text}

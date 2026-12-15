@@ -1,5 +1,3 @@
-import { useState } from 'react'
-import { TbPlayerPlayFilled } from 'react-icons/tb'
 import { projects } from '../data/content'
 import { bg } from '../lib/palette'
 import { LinkButtons, Scallop, SectionLabel, Tags } from './ui'
@@ -18,7 +16,7 @@ function ResearchCard({ className = '' }) {
       <span aria-hidden="true" className="absolute right-0 top-0 h-10 w-10 bg-cream" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%)' }} />
 
       <p className="font-display text-xs tracking-widest">{r.kicker}</p>
-      <h3 className="font-display text-2xl leading-tight">{r.title}</h3>
+      <h3 className="font-display text-lg leading-tight sm:text-2xl">{r.title}</h3>
       <p className="text-sm font-semibold">
         {r.authors}
         <br />
@@ -86,33 +84,6 @@ function ProjectCard({ p, className = '' }) {
   )
 }
 
-function DemoVideo({ src }) {
-  const [failed, setFailed] = useState(false)
-  if (failed) {
-    return (
-      <div className="grid-bg grid aspect-video place-items-center border-3 border-ink bg-paper text-center">
-        <div>
-          <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border-3 border-ink bg-retro-mustard shadow-brutal-sm">
-            <TbPlayerPlayFilled size={22} aria-hidden="true" />
-          </span>
-          <p className="mt-3 px-3 text-sm font-semibold">demo video goes here: add {src}</p>
-        </div>
-      </div>
-    )
-  }
-  return (
-    <video
-      src={src}
-      className="aspect-video w-full border-3 border-ink bg-ink object-cover"
-      autoPlay
-      muted
-      loop
-      playsInline
-      onError={() => setFailed(true)}
-    />
-  )
-}
-
 function HandMusicCard({ className = '' }) {
   const h = projects.handMusic
   return (
@@ -129,17 +100,17 @@ function HandMusicCard({ className = '' }) {
         </Scallop>
       </div>
 
-      <p className="mt-4 max-w-2xl leading-relaxed">{h.description}</p>
-
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <div className="flex flex-col gap-4">
-          <p className="font-display text-xs tracking-widest">THE ORIGINAL (PYTHON)</p>
-          <DemoVideo src={h.video} />
+          <p className="max-w-2xl leading-relaxed">{h.description}</p>
           <Tags items={h.tags} />
           <LinkButtons links={h.links} color="mustard" />
         </div>
         <div className="flex flex-col gap-4">
-          <p className="font-display text-xs tracking-widest">TRY IT HERE (BROWSER)</p>
+          <div>
+            <p className="font-display text-xs tracking-widest">{h.demoLabel}</p>
+            <p className="mt-2 border-l-4 border-ink pl-3 text-sm font-medium leading-snug">{h.demoNote}</p>
+          </div>
           <HandMusicPlayground />
         </div>
       </div>
@@ -157,8 +128,8 @@ export default function Projects({ className = '' }) {
         <SectionLabel>THINGS I BUILT FOR FUN &amp; SCIENCE</SectionLabel>
       </div>
       <div className="grid gap-6 md:grid-cols-12">
-        <ResearchCard className="md:col-span-5" />
-        <ProjectCard p={projects.items[0]} className="md:col-span-7" />
+        <ResearchCard className="md:col-span-12 lg:col-span-5" />
+        <ProjectCard p={projects.items[0]} className="md:col-span-12 lg:col-span-7" />
         {projects.items.slice(1).map((p) => (
           <ProjectCard key={p.id} p={p} className="md:col-span-6" />
         ))}

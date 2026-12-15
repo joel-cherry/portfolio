@@ -23,7 +23,7 @@ function Strip({ className, itemClass }) {
 
 export default function Marquee() {
   return (
-    <div className="relative my-4 py-6" role="marquee" aria-label={marquee.join(', ')}>
+    <div className="relative my-4 overflow-x-clip py-6" role="marquee" aria-label={marquee.join(', ')}>
       <Strip
         className="absolute inset-x-[-5%] top-1/2 -translate-y-1/2 rotate-[1.5deg] bg-retro-mustard py-2 opacity-90"
         itemClass="text-lg text-ink/70 sm:text-xl"

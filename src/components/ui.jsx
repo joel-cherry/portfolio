@@ -39,7 +39,11 @@ export function SectionLabel({ children, className = '' }) {
 export function LinkButtons({ links = [], confidential, color = 'white' }) {
   const live = links.filter((l) => l.url)
   if (!live.length) {
-    return confidential ? <span className="stamp bg-paper/60">{confidential}</span> : null
+    return confidential ? (
+      <span className="stamp whitespace-nowrap bg-paper/60 px-2 text-[9.5px] tracking-normal min-[400px]:px-3 min-[400px]:text-xs min-[400px]:tracking-wider md:max-lg:px-2 md:max-lg:text-[9.5px] md:max-lg:tracking-normal">
+        {confidential}
+      </span>
+    ) : null
   }
   return (
     <div className="flex flex-wrap gap-3">

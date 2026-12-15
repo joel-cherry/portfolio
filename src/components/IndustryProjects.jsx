@@ -27,8 +27,8 @@ function Card({ p }) {
   const featured = p.featured
   return (
     <article
-      className={`brutal relative flex flex-col gap-4 p-5 sm:p-6 ${bg[p.color] || bg.white} ${
-        featured ? 'md:col-span-7 md:row-span-2' : 'md:col-span-5'
+      className={`brutal relative flex flex-col gap-4 p-4 sm:p-6 ${bg[p.color] || bg.white} ${
+        featured ? 'md:col-span-12 lg:col-span-7 lg:row-span-2' : 'md:col-span-6 lg:col-span-5'
       }`}
     >
       <p className="font-display text-[11px] tracking-wider">{p.label}</p>
@@ -53,7 +53,7 @@ function Card({ p }) {
 
 export default function IndustryProjects({ className = '' }) {
   return (
-    <section className={`tile bg-cream ${className}`} aria-labelledby="industry-title">
+    <section className={`tile bg-cream p-3 sm:p-7 ${className}`} aria-labelledby="industry-title">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <h2 id="industry-title" className="h-3d text-[clamp(1.8rem,4.4vw,3rem)] text-retro-red">
           {industryProjects.heading}
