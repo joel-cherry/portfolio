@@ -32,6 +32,62 @@ function ResearchCard({ className = '' }) {
   )
 }
 
+/** Small boxed feature notes in a 2-column grid. */
+function Highlights({ items }) {
+  return (
+    <ul className="grid gap-3 sm:grid-cols-2">
+      {items.map((h) => (
+        <li key={h.title} className="border-2 border-ink bg-paper p-3 shadow-brutal-sm">
+          <p className="font-display text-xs tracking-wider">
+            <span aria-hidden="true">{h.icon}</span> {h.title}
+          </p>
+          <p className="mt-1 text-sm leading-snug">{h.text}</p>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** Weighted scoring criteria as horizontal bars. */
+function Rubric({ rubric }) {
+  const max = Math.max(...rubric.items.map((i) => i.weight))
+  return (
+    <div className="border-3 border-ink bg-paper p-3">
+      <p className="mb-2 font-display text-[11px] tracking-widest">{rubric.label}</p>
+      <ul className="grid gap-1.5 text-sm">
+        {rubric.items.map((i) => (
+          <li key={i.label} className="grid grid-cols-[minmax(0,9.5rem)_1fr_2.5rem] items-center gap-2">
+            <span className="truncate font-medium">{i.label}</span>
+            <span className="h-3 border-2 border-ink bg-cream" aria-hidden="true">
+              <span className="block h-full bg-retro-red" style={{ width: `${(i.weight / max) * 100}%` }} />
+            </span>
+            <span className="text-right font-bold tabular-nums">{i.weight}%</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+/** Finger-count → chord key for the original Hand Music app. */
+function GestureKey({ gestures }) {
+  return (
+    <div className="border-3 border-ink bg-paper p-3">
+      <p className="mb-2 font-display text-[11px] tracking-widest">{gestures.label}</p>
+      <ul className="grid grid-cols-4 gap-2 sm:grid-cols-7">
+        {gestures.items.map((g) => (
+          <li key={g.name} className="flex flex-col items-center border-2 border-ink bg-cream px-1 py-2 text-center">
+            <span className="text-2xl leading-none" aria-hidden="true">{g.hand}</span>
+            <span className="mt-1 font-display text-sm">{g.chord}</span>
+            <span className="text-[11px] font-medium leading-tight">{g.name}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-sm font-medium">↶ {gestures.tilt} ↷</p>
+    </div>
+  )
+}
+
 function ProjectCard({ p, className = '' }) {
   return (
     <article className={`brutal relative flex flex-col gap-4 p-5 sm:p-7 ${bg[p.color]} ${className}`}>
@@ -79,18 +135,8 @@ function ProjectCard({ p, className = '' }) {
         </div>
       )}
 
-      {p.highlights && (
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {p.highlights.map((h) => (
-            <li key={h.title} className="border-2 border-ink bg-paper p-3 shadow-brutal-sm">
-              <p className="font-display text-xs tracking-wider">
-                <span aria-hidden="true">{h.icon}</span> {h.title}
-              </p>
-              <p className="mt-1 text-sm leading-snug">{h.text}</p>
-            </li>
-          ))}
-        </ul>
-      )}
+      {p.rubric && <Rubric rubric={p.rubric} />}
+      {p.highlights && <Highlights items={p.highlights} />}
 
       <Tags items={p.tags} />
       <div className="mt-auto pt-2">
@@ -119,6 +165,8 @@ function HandMusicCard({ className = '' }) {
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <div className="flex flex-col gap-4">
           <p className="max-w-2xl leading-relaxed">{h.description}</p>
+          {h.gestures && <GestureKey gestures={h.gestures} />}
+          {h.highlights && <Highlights items={h.highlights} />}
           <Tags items={h.tags} />
           <LinkButtons links={h.links} color="mustard" />
         </div>

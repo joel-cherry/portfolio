@@ -278,6 +278,12 @@ export const projects = {
         a: 'Courts have generally ordered refunds where no damage was shown…',
         cites: ['Case #1', 'Case #2'],
       },
+      highlights: [
+        { icon: '🔀', title: 'Hybrid search', text: 'Vector and keyword results merged, then reranked by a cross-encoder.' },
+        { icon: '✅', title: 'Checked quotes', text: 'Every quoted line is fuzzy-matched against the judgment text.' },
+        { icon: '📏', title: 'Eval harness', text: 'A golden question set, scored by an LLM judge.' },
+        { icon: '📄', title: 'OCR uploads', text: 'Scanned PDF judgments are read with Tesseract OCR.' },
+      ],
       tags: ['RAG', 'pgvector', 'Hybrid search', 'Reranking', 'Gemini', 'FastAPI', 'Next.js'],
       color: 'sky',
       links: [
@@ -292,6 +298,22 @@ export const projects = {
       description:
         'Voice-based mock interviewer that reads your CV and the job description, then asks questions in your field one at a time, with follow-ups based on your answers. It scores each answer against a rubric and gives you a report on what to improve.',
       flow: ['📄 CV + JD', '🎙️ Interview', '📊 Score', '💡 Feedback'],
+      // Real weights from the scoring service (interview_evaluation_service.py).
+      rubric: {
+        label: 'HOW ANSWERS ARE SCORED',
+        items: [
+          { label: 'Technical knowledge', weight: 38 },
+          { label: 'Problem solving', weight: 22 },
+          { label: 'Communication', weight: 18 },
+          { label: 'Role fit', weight: 12 },
+          { label: 'Confidence', weight: 6 },
+          { label: 'Experience relevance', weight: 4 },
+        ],
+      },
+      highlights: [
+        { icon: '🎯', title: 'Skill match', text: 'Compares your CV with the job description before the interview starts.' },
+        { icon: '🗣️', title: 'Delivery check', text: 'Counts filler words and rates how clearly you answered.' },
+      ],
       tags: ['FastAPI', 'OpenAI', 'React + TS', 'PostgreSQL', 'Web Speech API'],
       color: 'red',
       links: [
@@ -306,6 +328,24 @@ export const projects = {
     subtitle: 'a theremin for chords',
     description:
       'Gestural instrument played with one hand: the number of raised fingers picks the chord in your key, and tilting your hand switches between major and minor. It has customizable chord sets and several synth voices. Built with MediaPipe hand tracking, OpenCV and Python.',
+    // How the original app maps gestures to chords (from the hand-music-v2 README).
+    gestures: {
+      label: 'HOW THE ORIGINAL PLAYS',
+      items: [
+        { hand: '☝️', name: '1 finger', chord: 'I' },
+        { hand: '✌️', name: '2 fingers', chord: 'II' },
+        { hand: '🤟', name: '3 fingers', chord: 'III' },
+        { hand: '🖖', name: '4 fingers', chord: 'IV' },
+        { hand: '🖐️', name: 'all 5', chord: 'V' },
+        { hand: '🤙', name: 'pinky', chord: 'VI' },
+        { hand: '✊', name: 'fist', chord: 'stop' },
+      ],
+      tilt: 'Tilt your hand left for major, right for minor.',
+    },
+    highlights: [
+      { icon: '🎹', title: '3 voices', text: 'Slow synth, pad and pluck, played live as your hand moves.' },
+      { icon: '🧠', title: 'Own ML model', text: 'Optional gesture model trained on samples I recorded.' },
+    ],
     demoLabel: 'QUICK DEMO (SIMPLIFIED)',
     demoNote:
       'Not the real app. This chord wheel is a simplified version built for this page: point at a slice to play it. The original on GitHub uses finger counts and hand tilt instead.',
