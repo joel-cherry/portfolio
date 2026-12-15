@@ -62,18 +62,34 @@ function ProjectCard({ p, className = '' }) {
 
       {p.sample && (
         <div className="grid gap-2 border-3 border-ink bg-paper p-3 text-sm" aria-label="Example conversation">
+          {p.sample.label && <p className="font-display text-[11px] tracking-widest">{p.sample.label}</p>}
           <p className="ml-auto max-w-[85%] border-2 border-ink bg-retro-mustard px-3 py-2 font-medium">{p.sample.q}</p>
           <div className="max-w-[90%] border-2 border-ink bg-cream px-3 py-2">
             <p className="font-medium">{p.sample.a}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {p.sample.cites.map((c) => (
-                <span key={c} className="border-2 border-ink bg-retro-salmon px-1.5 text-[11px] font-bold">
-                  📎 {c}
-                </span>
-              ))}
-            </div>
+            {p.sample.cites?.length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {p.sample.cites.map((c) => (
+                  <span key={c} className="border-2 border-ink bg-retro-salmon px-1.5 text-[11px] font-bold">
+                    📎 {c}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
         </div>
+      )}
+
+      {p.highlights && (
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {p.highlights.map((h) => (
+            <li key={h.title} className="border-2 border-ink bg-paper p-3 shadow-brutal-sm">
+              <p className="font-display text-xs tracking-wider">
+                <span aria-hidden="true">{h.icon}</span> {h.title}
+              </p>
+              <p className="mt-1 text-sm leading-snug">{h.text}</p>
+            </li>
+          ))}
+        </ul>
       )}
 
       <Tags items={p.tags} />

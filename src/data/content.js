@@ -244,10 +244,22 @@ export const projects = {
       title: 'Agentic AI Restaurant Ordering',
       kicker: 'VOICE AGENT',
       description:
-        'Voice AI agent that answers phone calls for table bookings, food orders and refunds. It texts a WhatsApp link to a live web cart that updates as the customer orders by voice, with smart upselling.',
-      flow: ['📞 Call', '🤖 Agent', '💬 WhatsApp', '🛒 Live cart'],
+        'Riya is a voice AI agent that takes calls for food orders, table bookings and refunds. When you order, she sends you a link to the menu and stays on the call: the dishes she mentions are highlighted and your cart fills in live, with one smart upsell.',
+      flow: ['📞 Call', '🤖 Riya', '💬 Menu link', '🛒 Live cart'],
       languages: ['English', 'हिंदी', 'Hinglish'],
-      tags: ['Voice AI', 'STT/TTS', 'LLM Agents', 'WhatsApp API', 'Next.js'],
+      // Example call shown on the card (illustrative). Remove `sample` to hide it.
+      sample: {
+        label: 'EXAMPLE CALL',
+        q: 'Kal shaam 8 baje do logon ke liye table milega?',
+        a: 'Haan ji! Kal raat 8 baje, 2 logon ke liye table book ho gaya hai.',
+      },
+      highlights: [
+        { icon: '🧰', title: '20 agent tools', text: 'Menu search, cart, bookings and refunds, called by the LLM.' },
+        { icon: '🔒', title: 'Safe pricing', text: 'Prices never come from the LLM; the server checks every item.' },
+        { icon: '👀', title: 'Drives the page', text: 'The menu scrolls to and highlights whatever Riya is talking about.' },
+        { icon: '📊', title: 'Admin dashboard', text: 'Orders, refund approvals, call transcripts and voice latency.' },
+      ],
+      tags: ['Pipecat', 'Groq LLM', 'Sarvam STT/TTS', 'WebRTC', 'FastAPI', 'Supabase', 'Next.js'],
       color: 'mustard',
       links: [
         { label: 'LIVE DEMO', url: '' }, // TODO
