@@ -3,6 +3,15 @@ import { hero, socials } from '../data/content'
 import { text } from '../lib/palette'
 import { Scallop, Star } from './ui'
 
+/** Short haptic tap. Works where the Vibration API exists (Android browsers); a no-op elsewhere. */
+function buzz() {
+  try {
+    navigator.vibrate?.([15, 40, 25])
+  } catch {
+    /* ignore: some browsers throw when vibration is blocked */
+  }
+}
+
 export default function Hero({ className = '' }) {
   const iconLinks = [
     socials.github && { href: socials.github, label: 'GitHub', Icon: TbBrandGithub, color: 'bg-paper' },
@@ -59,6 +68,14 @@ export default function Hero({ className = '' }) {
             </li>
           ))}
         </ul>
+        {hero.funCta && (
+          <a href={hero.funCta.href} onClick={buzz} className="btn bg-retro-mustard">
+            <span className="inline-block animate-wiggle text-lg leading-none" aria-hidden="true">
+              🎹
+            </span>
+            {hero.funCta.label}
+          </a>
+        )}
       </div>
     </section>
   )

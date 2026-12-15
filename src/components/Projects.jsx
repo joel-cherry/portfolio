@@ -149,7 +149,7 @@ function ProjectCard({ p, className = '' }) {
 function HandMusicCard({ className = '' }) {
   const h = projects.handMusic
   return (
-    <article className={`brutal relative overflow-hidden bg-retro-salmon p-5 sm:p-7 ${className}`}>
+    <article id="hand-music" className={`brutal relative scroll-mt-28 overflow-hidden bg-retro-salmon p-5 sm:p-7 ${className}`}>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <SectionLabel>{h.kicker}</SectionLabel>

@@ -51,6 +51,8 @@ export const hero = {
     'I build voice agents, RAG systems and computer-vision toys, and I have shipped ML on real fintech data at Bajaj Finserv.',
   badge: '✱ OPEN TO WORK ✱',
   burst: 'HIRE ME!', // text inside the spinning scalloped badge
+  // Button that jumps to the Hand Music playground (vibrates on Android phones).
+  funCta: { label: 'CLICK ME FOR A FUN TIME', href: '#hand-music' },
 }
 
 export const polaroid = {
