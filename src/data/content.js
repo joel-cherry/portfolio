@@ -52,7 +52,7 @@ export const hero = {
   badge: '✱ OPEN TO WORK ✱',
   burst: 'HIRE ME!', // text inside the spinning scalloped badge
   // Button that jumps to the Hand Music playground (vibrates on Android phones).
-  funCta: { label: 'THE FUN BUTTON', href: '#hand-music' },
+  funCta: { label: '"THE FUN BUTTON"', href: '#hand-music' },
 }
 
 export const polaroid = {
