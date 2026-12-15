@@ -19,10 +19,11 @@ export default function App() {
 
       <main>
         {/* Bento: hero + polaroid + about */}
-        <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 pb-10 pt-8 md:grid-cols-12">
-          <Hero className="md:col-span-12 lg:col-span-8 lg:row-span-2" />
-          <Polaroid className="md:col-span-6 lg:col-span-4" />
-          <About className="md:col-span-6 lg:col-span-4" />
+        {/* On laptops/desktops the three cards sit in one row so they fit on the first screen. */}
+        <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 pb-10 pt-8 md:grid-cols-12 lg:gap-5 lg:pt-5">
+          <Hero className="md:col-span-12 lg:col-span-6" />
+          <Polaroid className="md:col-span-6 lg:col-span-3" />
+          <About className="md:col-span-6 lg:col-span-3" />
         </div>
 
         <Marquee />

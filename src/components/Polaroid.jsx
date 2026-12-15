@@ -3,11 +3,11 @@ import { ImgFallback, Star } from './ui'
 
 export default function Polaroid({ className = '' }) {
   return (
-    <div className={`tile dots-bg grid place-items-center overflow-hidden bg-retro-sky py-10 ${className}`}>
+    <div className={`tile dots-bg grid place-items-center overflow-hidden bg-retro-sky py-10 lg:py-8 ${className}`}>
       <Star className="absolute left-4 top-4 h-8 w-8" fill="#F2D77E" />
       <Star className="absolute bottom-5 right-5 h-6 w-6" fill="#F4A9A0" />
 
-      <figure className="group relative w-[min(100%,250px)] -rotate-[4deg] border-3 border-ink bg-white p-3 pb-4 shadow-brutal transition-transform duration-300 ease-out hover:rotate-0 hover:scale-[1.02]">
+      <figure className="group relative w-[min(100%,250px)] -rotate-[4deg] lg:w-[min(100%,250px,34vh)] border-3 border-ink bg-white p-3 pb-4 shadow-brutal transition-transform duration-300 ease-out hover:rotate-0 hover:scale-[1.02]">
         {/* tape */}
         <span
           aria-hidden="true"

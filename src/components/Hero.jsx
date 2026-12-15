@@ -20,7 +20,7 @@ export default function Hero({ className = '' }) {
   ].filter(Boolean)
 
   return (
-    <section id="home" className={`tile scroll-mt-28 grid-bg flex flex-col justify-center gap-10 overflow-hidden bg-paper ${className}`}>
+    <section id="home" className={`tile scroll-mt-28 grid-bg flex flex-col justify-center gap-10 overflow-hidden bg-paper lg:gap-5 lg:py-6 ${className}`}>
       <Scallop
         size={118}
         fill="#F4A9A0"
@@ -32,17 +32,17 @@ export default function Hero({ className = '' }) {
       <Star className="absolute bottom-6 right-8 hidden h-10 w-10 animate-wiggle md:block" fill="#8FD3E8" />
 
       <div>
-        <p className="h-3d-sm mb-4 inline-block -rotate-1 border-3 border-ink bg-retro-mustard px-3 py-1.5 text-base sm:text-lg">
+        <p className="h-3d-sm mb-4 inline-block lg:mb-3 -rotate-1 border-3 border-ink bg-retro-mustard px-3 py-1.5 text-base sm:text-lg">
           {hero.hello} <span aria-hidden="true">👋</span>
         </p>
-        <h1 className="h-3d flex flex-wrap gap-x-4 gap-y-1 text-[clamp(2.2rem,10vw,2.9rem)] sm:text-[clamp(2.2rem,6.4vw,5.4rem)]">
+        <h1 className="h-3d flex flex-wrap gap-x-4 gap-y-1 text-[clamp(2.2rem,10vw,2.9rem)] sm:text-[clamp(2.2rem,6.4vw,5.4rem)] lg:text-[clamp(2.2rem,min(5.2vw,9.5vh),4.6rem)]">
           {hero.titleWords.map((w, i) => (
             <span key={i} className={text[w.color] || text.ink}>
               {w.text}
             </span>
           ))}
         </h1>
-        <p className="mt-6 max-w-xl text-lg font-medium leading-relaxed sm:text-xl">{hero.intro}</p>
+        <p className="mt-6 max-w-xl text-lg font-medium leading-relaxed sm:text-xl lg:mt-4 lg:text-lg">{hero.intro}</p>
       </div>
 
       <div className="flex flex-wrap items-center gap-4">
