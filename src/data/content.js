@@ -249,10 +249,12 @@ export const projects = {
       languages: ['English', 'हिंदी', 'Hinglish'],
       // Example call shown on the card (illustrative). Remove `sample` to hide it.
       sample: {
+        desktopOnly: true, // shown on laptop/desktop widths only
         label: 'EXAMPLE CALL',
         q: 'Kal shaam 8 baje do logon ke liye table milega?',
         a: 'Haan ji! Kal raat 8 baje, 2 logon ke liye table book ho gaya hai.',
       },
+      // Highlights, rubric and gesture key are shown on laptop/desktop widths only.
       highlights: [
         { icon: '🧰', title: '20 agent tools', text: 'Menu search, cart, bookings and refunds, called by the LLM.' },
         { icon: '🔒', title: 'Safe pricing', text: 'Prices never come from the LLM; the server checks every item.' },
@@ -278,6 +280,7 @@ export const projects = {
         a: 'Courts have generally ordered refunds where no damage was shown…',
         cites: ['Case #1', 'Case #2'],
       },
+      // Highlights, rubric and gesture key are shown on laptop/desktop widths only.
       highlights: [
         { icon: '🔀', title: 'Hybrid search', text: 'Vector and keyword results merged, then reranked by a cross-encoder.' },
         { icon: '✅', title: 'Checked quotes', text: 'Every quoted line is fuzzy-matched against the judgment text.' },
@@ -310,6 +313,7 @@ export const projects = {
           { label: 'Experience relevance', weight: 4 },
         ],
       },
+      // Highlights, rubric and gesture key are shown on laptop/desktop widths only.
       highlights: [
         { icon: '🎯', title: 'Skill match', text: 'Compares your CV with the job description before the interview starts.' },
         { icon: '🗣️', title: 'Delivery check', text: 'Counts filler words and rates how clearly you answered.' },

@@ -35,7 +35,7 @@ function ResearchCard({ className = '' }) {
 /** Small boxed feature notes in a 2-column grid. */
 function Highlights({ items }) {
   return (
-    <ul className="grid gap-3 sm:grid-cols-2">
+    <ul className="hidden gap-3 sm:grid-cols-2 lg:grid">
       {items.map((h) => (
         <li key={h.title} className="border-2 border-ink bg-paper p-3 shadow-brutal-sm">
           <p className="font-display text-xs tracking-wider">
@@ -52,7 +52,7 @@ function Highlights({ items }) {
 function Rubric({ rubric }) {
   const max = Math.max(...rubric.items.map((i) => i.weight))
   return (
-    <div className="border-3 border-ink bg-paper p-3">
+    <div className="hidden border-3 border-ink bg-paper p-3 lg:block">
       <p className="mb-2 font-display text-[11px] tracking-widest">{rubric.label}</p>
       <ul className="grid gap-1.5 text-sm">
         {rubric.items.map((i) => (
@@ -72,7 +72,7 @@ function Rubric({ rubric }) {
 /** Finger-count → chord key for the original Hand Music app. */
 function GestureKey({ gestures }) {
   return (
-    <div className="border-3 border-ink bg-paper p-3">
+    <div className="hidden border-3 border-ink bg-paper p-3 lg:block">
       <p className="mb-2 font-display text-[11px] tracking-widest">{gestures.label}</p>
       <ul className="grid grid-cols-4 gap-2 sm:grid-cols-7">
         {gestures.items.map((g) => (
@@ -117,7 +117,7 @@ function ProjectCard({ p, className = '' }) {
       )}
 
       {p.sample && (
-        <div className="grid gap-2 border-3 border-ink bg-paper p-3 text-sm" aria-label="Example conversation">
+        <div className={`${p.sample.desktopOnly ? 'hidden lg:grid' : 'grid'} gap-2 border-3 border-ink bg-paper p-3 text-sm`} aria-label="Example conversation">
           {p.sample.label && <p className="font-display text-[11px] tracking-widest">{p.sample.label}</p>}
           <p className="ml-auto max-w-[85%] border-2 border-ink bg-retro-mustard px-3 py-2 font-medium">{p.sample.q}</p>
           <div className="max-w-[90%] border-2 border-ink bg-cream px-3 py-2">
