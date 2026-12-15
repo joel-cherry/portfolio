@@ -6,7 +6,9 @@ import HandMusicPlayground from './HandMusicPlayground'
 function ResearchCard({ className = '' }) {
   const r = projects.research
   return (
-    <article className={`brutal lined-paper relative flex flex-col gap-4 overflow-hidden p-5 pl-14 sm:p-7 sm:pl-16 ${className}`}>
+    <article
+      className={`brutal lined-paper relative flex flex-col gap-4 overflow-hidden p-5 pl-14 sm:p-7 sm:pl-16 lg:grid lg:grid-cols-2 lg:gap-x-10 lg:pr-12 ${className}`}
+    >
       {/* folded corner */}
       <span
         aria-hidden="true"
@@ -15,27 +17,31 @@ function ResearchCard({ className = '' }) {
       />
       <span aria-hidden="true" className="absolute right-0 top-0 h-10 w-10 bg-cream" style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%)' }} />
 
-      <p className="font-display text-xs tracking-widest">{r.kicker}</p>
-      <h3 className="font-display text-lg leading-tight sm:text-2xl">{r.title}</h3>
-      <p className="text-sm font-semibold">
-        {r.authors}
-        <br />
-        <span className="italic">{r.venue}</span>, {r.year}
-      </p>
-      <p className="leading-relaxed">{r.abstract}</p>
-
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-2">
-        <LinkButtons links={r.links} color="mustard" />
-        <span className="stamp rotate-[-10deg] text-sm">{r.stamp}</span>
+      {/* Desktop: title block on the left, abstract and links on the right. */}
+      <div className="flex flex-col gap-4">
+        <p className="font-display text-xs tracking-widest">{r.kicker}</p>
+        <h3 className="font-display text-lg leading-tight sm:text-2xl">{r.title}</h3>
+        <p className="text-sm font-semibold">
+          {r.authors}
+          <br />
+          <span className="italic">{r.venue}</span>, {r.year}
+        </p>
+      </div>
+      <div className="flex flex-col gap-4">
+        <p className="leading-relaxed">{r.abstract}</p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-2">
+          <LinkButtons links={r.links} color="mustard" />
+          <span className="stamp rotate-[-10deg] text-sm">{r.stamp}</span>
+        </div>
       </div>
     </article>
   )
 }
 
 /** Small boxed feature notes in a 2-column grid. */
-function Highlights({ items }) {
+function Highlights({ items, className = '' }) {
   return (
-    <ul className="hidden gap-3 sm:grid-cols-2 lg:grid">
+    <ul className={`hidden gap-3 sm:grid-cols-2 lg:grid ${className}`}>
       {items.map((h) => (
         <li key={h.title} className="border-2 border-ink bg-paper p-3 shadow-brutal-sm">
           <p className="font-display text-xs tracking-wider">
@@ -74,7 +80,7 @@ function GestureKey({ gestures }) {
   return (
     <div className="hidden border-3 border-ink bg-paper p-3 lg:block">
       <p className="mb-2 font-display text-[11px] tracking-widest">{gestures.label}</p>
-      <ul className="grid grid-cols-4 gap-2 sm:grid-cols-7">
+      <ul className="grid grid-cols-4 gap-2 sm:grid-cols-7 lg:grid-cols-4">
         {gestures.items.map((g) => (
           <li key={g.name} className="flex flex-col items-center border-2 border-ink bg-cream px-1 py-2 text-center">
             <span className="text-2xl leading-none" aria-hidden="true">{g.hand}</span>
@@ -83,14 +89,17 @@ function GestureKey({ gestures }) {
           </li>
         ))}
       </ul>
-      <p className="mt-2 text-sm font-medium">↶ {gestures.tilt} ↷</p>
+      <p className="mt-2 text-sm font-medium">↶ {gestures.tilt}&nbsp;↷</p>
     </div>
   )
 }
 
 function ProjectCard({ p, className = '' }) {
   return (
-    <article className={`brutal relative flex flex-col gap-4 p-5 sm:p-7 ${bg[p.color]} ${className}`}>
+    <article className={`brutal relative flex flex-col gap-4 p-5 sm:p-7 lg:p-6 lg:grid lg:grid-cols-2 lg:gap-x-8 ${bg[p.color]} ${className}`}>
+      {/* Desktop: two columns. Phones: the wrappers use display:contents, and `order`
+          keeps tags and links last, so the single-column order is unchanged. */}
+      <div className="contents lg:flex lg:flex-col lg:gap-4">
       <SectionLabel className="self-start">{p.kicker}</SectionLabel>
       <h3 className="h-3d text-[clamp(1.6rem,3.4vw,2.4rem)] text-paper">{p.title}</h3>
       <p className="leading-relaxed">{p.description}</p>
@@ -116,6 +125,15 @@ function ProjectCard({ p, className = '' }) {
         </div>
       )}
 
+      <div className="order-2 lg:order-none">
+        <Tags items={p.tags} />
+      </div>
+      <div className="order-3 mt-auto pt-2 lg:order-none">
+        <LinkButtons links={p.links} color="white" />
+      </div>
+      </div>
+
+      <div className="contents lg:flex lg:flex-col lg:gap-4">
       {p.sample && (
         <div className={`${p.sample.desktopOnly ? 'hidden lg:grid' : 'grid'} gap-2 border-3 border-ink bg-paper p-3 text-sm`} aria-label="Example conversation">
           {p.sample.label && <p className="font-display text-[11px] tracking-widest">{p.sample.label}</p>}
@@ -137,10 +155,6 @@ function ProjectCard({ p, className = '' }) {
 
       {p.rubric && <Rubric rubric={p.rubric} />}
       {p.highlights && <Highlights items={p.highlights} />}
-
-      <Tags items={p.tags} />
-      <div className="mt-auto pt-2">
-        <LinkButtons links={p.links} color="white" />
       </div>
     </article>
   )
@@ -149,34 +163,39 @@ function ProjectCard({ p, className = '' }) {
 function HandMusicCard({ className = '' }) {
   const h = projects.handMusic
   return (
-    <article id="hand-music" className={`brutal relative scroll-mt-28 overflow-hidden bg-retro-salmon p-5 sm:p-7 ${className}`}>
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <SectionLabel>{h.kicker}</SectionLabel>
-          <h3 className="h-3d mt-4 text-[clamp(2rem,4.4vw,3.2rem)] text-retro-mustard">{h.title}</h3>
-          <p className="mt-1 font-hand text-3xl leading-none">{h.subtitle} ♪</p>
+    <article
+      id="hand-music"
+      className={`brutal relative scroll-mt-28 overflow-hidden bg-retro-salmon p-5 sm:p-7 lg:p-6 lg:grid lg:grid-cols-3 lg:gap-6 ${className}`}
+    >
+      {/* Desktop: intro | gesture key | demo. Phones: one column, gesture key hidden. */}
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <SectionLabel>{h.kicker}</SectionLabel>
+            <h3 className="h-3d mt-4 text-[clamp(2rem,4.4vw,3.2rem)] text-retro-mustard lg:mt-3 lg:text-[2.6rem]">{h.title}</h3>
+            <p className="mt-1 font-hand text-3xl leading-none">{h.subtitle} ♪</p>
+          </div>
+          <Scallop size={92} bumps={14} fill="#8FD3E8" spin className="hidden shrink-0 sm:grid lg:hidden">
+            <span className="font-display text-xs leading-tight">PLAY
+              <br />ME!</span>
+          </Scallop>
         </div>
-        <Scallop size={92} bumps={14} fill="#8FD3E8" spin className="hidden shrink-0 sm:grid">
-          <span className="font-display text-xs leading-tight">PLAY
-            <br />ME!</span>
-        </Scallop>
+        <p className="mt-2 max-w-2xl leading-relaxed lg:mt-0">{h.description}</p>
+        <Tags items={h.tags} />
+        <LinkButtons links={h.links} color="mustard" />
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <div className="flex flex-col gap-4">
-          <p className="max-w-2xl leading-relaxed">{h.description}</p>
-          {h.gestures && <GestureKey gestures={h.gestures} />}
-          {h.highlights && <Highlights items={h.highlights} />}
-          <Tags items={h.tags} />
-          <LinkButtons links={h.links} color="mustard" />
+      <div className="hidden flex-col gap-4 lg:flex">
+        {h.gestures && <GestureKey gestures={h.gestures} />}
+        {h.highlights && <Highlights items={h.highlights} />}
+      </div>
+
+      <div className="mt-6 flex flex-col gap-4 lg:mt-0">
+        <div>
+          <p className="font-display text-xs tracking-widest">{h.demoLabel}</p>
+          <p className="mt-2 border-l-4 border-ink pl-3 text-sm font-medium leading-snug">{h.demoNote}</p>
         </div>
-        <div className="flex flex-col gap-4">
-          <div>
-            <p className="font-display text-xs tracking-widest">{h.demoLabel}</p>
-            <p className="mt-2 border-l-4 border-ink pl-3 text-sm font-medium leading-snug">{h.demoNote}</p>
-          </div>
-          <HandMusicPlayground />
-        </div>
+        <HandMusicPlayground />
       </div>
     </article>
   )
@@ -192,10 +211,10 @@ export default function Projects({ className = '' }) {
         <SectionLabel>THINGS I BUILT FOR FUN &amp; SCIENCE</SectionLabel>
       </div>
       <div className="grid gap-6 md:grid-cols-12">
-        <ResearchCard className="md:col-span-12 lg:col-span-5" />
-        <ProjectCard p={projects.items[0]} className="md:col-span-12 lg:col-span-7" />
+        <ResearchCard className="md:col-span-12" />
+        <ProjectCard p={projects.items[0]} className="md:col-span-12" />
         {projects.items.slice(1).map((p) => (
-          <ProjectCard key={p.id} p={p} className="md:col-span-6" />
+          <ProjectCard key={p.id} p={p} className="md:col-span-6 lg:col-span-12" />
         ))}
         <HandMusicCard className="md:col-span-12" />
       </div>

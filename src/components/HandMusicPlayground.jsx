@@ -209,7 +209,7 @@ export default function HandMusicPlayground() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative aspect-[4/3] w-full overflow-hidden border-3 border-ink bg-cream dots-bg">
+      <div className="relative aspect-[4/3] w-full overflow-hidden border-3 border-ink bg-cream dots-bg lg:mx-auto lg:w-[min(100%,calc(34vh*4/3))]">
         <video
           ref={videoRef}
           muted
@@ -291,13 +291,13 @@ export default function HandMusicPlayground() {
         )}
       </div>
 
-      <div className="flex flex-col items-start gap-3">
+      <div className="flex flex-col items-start gap-3 lg:flex-row lg:items-center">
         {mode === 'camera' ? (
-          <button type="button" className="btn bg-paper" onClick={stopCamera}>
+          <button type="button" className="btn shrink-0 bg-paper" onClick={stopCamera}>
             <TbCameraOff size={18} aria-hidden="true" /> Stop camera
           </button>
         ) : (
-          <button type="button" className="btn bg-retro-sky" onClick={startCamera} disabled={mode === 'loading'}>
+          <button type="button" className="btn shrink-0 bg-retro-sky" onClick={startCamera} disabled={mode === 'loading'}>
             <TbCamera size={18} aria-hidden="true" /> Start camera
           </button>
         )}
