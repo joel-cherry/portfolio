@@ -259,18 +259,18 @@ export const projects = {
       title: 'CaseCounsel',
       kicker: 'LEGAL RAG',
       description:
-        'RAG system that gives legal guidance grounded in past court case documents, citing its sources.',
+        'RAG system that gives legal guidance grounded in Indian court judgments. Every citation in an answer is checked against the source text.',
       // Mock chat shown on the card (illustrative). Remove `sample` to hide it.
       sample: {
         q: 'My landlord kept my deposit without a reason. What can I do?',
         a: 'Courts have generally ordered refunds where no damage was shown…',
         cites: ['Case #1', 'Case #2'],
       },
-      tags: ['RAG', 'LangChain', 'Vector DB', 'LLMs', 'FastAPI'],
+      tags: ['RAG', 'pgvector', 'Hybrid search', 'Reranking', 'Gemini', 'FastAPI', 'Next.js'],
       color: 'sky',
       links: [
         { label: 'LIVE DEMO', url: '' }, // TODO
-        { label: 'GITHUB', url: '' }, // TODO
+        { label: 'GITHUB', url: 'https://github.com/joel-cherry/casecounsel' },
       ],
     },
     {
